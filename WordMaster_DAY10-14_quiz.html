@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="워드마스터 퀴즈">
+<title>Word Master 수능 2000 · DAY 10–14 빈칸 추론</title>
+<style>
+  :root{
+    --bg:#f8f7f4; --card:#ffffff; --ink:#1c1b19; --muted:#6b6862;
+    --line:#e3dfd7; --accent:#b02a24; --accent-soft:#fdf1f0;
+    --ok:#1c7a4f; --ok-soft:#eaf6ef; --no:#b02a24; --no-soft:#fdf1f0;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16151a; --card:#201f26; --ink:#eceae6; --muted:#a09c94;
+      --line:#33313b; --accent:#ff8b83; --accent-soft:#2c2126;
+      --ok:#6ddba4; --ok-soft:#172b22; --no:#ff8b83; --no-soft:#2c2126;
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    line-height:1.65; font-size:16px;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:20px 16px 64px}
+  h1{font-size:21px; margin:0 0 4px; letter-spacing:-.01em}
+  .sub{color:var(--muted); font-size:13px; margin:0 0 22px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+  .card + .card{margin-top:14px}
+  .label{font-size:12px; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; margin:0 0 10px}
+
+  .days{display:grid; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px}
+  .day{
+    border:1px solid var(--line); background:transparent; color:var(--ink);
+    border-radius:10px; padding:12px 8px; cursor:pointer; text-align:center;
+    font-size:15px; font-weight:600; transition:.12s;
+  }
+  .day small{display:block; font-weight:400; font-size:11px; color:var(--muted); margin-top:2px}
+  .day.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .day.on small{color:var(--accent)}
+
+  .row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 0}
+  .row + .row{border-top:1px solid var(--line)}
+  .row .t{font-size:15px}
+  .row .d{font-size:12px; color:var(--muted); margin-top:1px}
+  .sw{position:relative; width:46px; height:27px; flex:0 0 auto; border:none; border-radius:99px;
+      background:var(--line); cursor:pointer; transition:.15s}
+  .sw::after{content:""; position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:99px;
+      background:#fff; transition:.15s; box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .sw.on{background:var(--accent)}
+  .sw.on::after{left:22px}
+
+  .btn{
+    display:block; width:100%; border:none; border-radius:12px; padding:15px;
+    background:var(--accent); color:#fff; font-size:16px; font-weight:600; cursor:pointer;
+    font-family:inherit; margin-top:16px;
+  }
+  .btn:disabled{opacity:.4; cursor:not-allowed}
+  .btn.ghost{background:transparent; color:var(--muted); border:1px solid var(--line); font-weight:500}
+
+  .bar{height:4px; background:var(--line); border-radius:99px; overflow:hidden; margin-bottom:6px}
+  .bar i{display:block; height:100%; background:var(--accent); width:0; transition:.25s}
+  .meta{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:16px}
+
+  .q{font-family:Georgia,"Times New Roman",serif; font-size:18px; line-height:1.75; margin:0 0 18px}
+  .blank{display:inline-block; min-width:96px; border-bottom:2px solid var(--accent);
+         vertical-align:baseline; margin:0 3px; text-align:center; color:var(--accent); font-weight:700}
+  .opt{
+    display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left;
+    border:1px solid var(--line); background:transparent; color:var(--ink);
+    border-radius:11px; padding:13px 14px; margin-bottom:9px; cursor:pointer;
+    font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.45; transition:.1s;
+  }
+  .opt .n{font-family:inherit; color:var(--muted); flex:0 0 auto; font-weight:700}
+  .opt.sel{border-color:var(--accent); background:var(--accent-soft)}
+  .opt.right{border-color:var(--ok); background:var(--ok-soft)}
+  .opt.wrong{border-color:var(--no); background:var(--no-soft)}
+  .opt.dim{opacity:.55}
+  .opt:disabled{cursor:default}
+
+  .note{border-left:3px solid var(--accent); background:var(--card); padding:12px 14px;
+        border-radius:0 10px 10px 0; font-size:14.5px; margin-top:14px}
+  .note b{color:var(--accent)}
+  .nav{display:flex; gap:10px; margin-top:16px}
+  .nav .btn{margin-top:0}
+
+  .score{text-align:center; padding:8px 0 4px}
+  .score .big{font-size:46px; font-weight:700; letter-spacing:-.02em}
+  .score .big span{font-size:20px; color:var(--muted); font-weight:500}
+  .score .line{color:var(--muted); font-size:14px; margin-top:4px}
+
+  .rev{border-top:1px solid var(--line); padding:14px 0}
+  .rev:first-of-type{border-top:none}
+  .rev .h{display:flex; gap:8px; align-items:baseline; font-size:13px; color:var(--muted); margin-bottom:6px}
+  .tag{font-size:11px; font-weight:700; padding:2px 7px; border-radius:99px}
+  .tag.o{background:var(--ok-soft); color:var(--ok)}
+  .tag.x{background:var(--no-soft); color:var(--no)}
+  .rev .s{font-family:Georgia,serif; font-size:15.5px; line-height:1.6}
+  .rev .a{font-size:14px; margin-top:6px}
+  .rev .a em{font-style:normal; color:var(--ok); font-weight:700}
+  .rev .a s{color:var(--no)}
+  .rev .n2{font-size:13.5px; color:var(--muted); margin-top:6px}
+  .hide{display:none}
+  .kbd{font-size:11.5px; color:var(--muted); text-align:center; margin-top:14px}
+  @media (max-width:520px){ .kbd{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ── 시작 ───────────────────────────────── -->
+<section id="home">
+  <h1>Word Master 수능 2000</h1>
+  <p class="sub">DAY 10–14 · 빈칸 추론 확인 테스트 · 전체 77문항</p>
+
+  <div class="card">
+    <p class="label">범위 선택</p>
+    <div class="days" id="days"></div>
+  </div>
+
+  <div class="card">
+    <p class="label">설정</p>
+    <div class="row">
+      <div><div class="t">즉시 채점</div><div class="d">답을 고르면 바로 정답과 해설을 보여 줍니다</div></div>
+      <button class="sw on" id="sw-instant" aria-pressed="true"></button>
+    </div>
+    <div class="row">
+      <div><div class="t">문제 순서 섞기</div><div class="d">DAY 순서 대신 무작위로 출제합니다</div></div>
+      <button class="sw" id="sw-shuffleQ" aria-pressed="false"></button>
+    </div>
+    <div class="row">
+      <div><div class="t">보기 순서 섞기</div><div class="d">번호를 외우는 것을 막습니다</div></div>
+      <button class="sw" id="sw-shuffleO" aria-pressed="false"></button>
+    </div>
+    <div class="row">
+      <div><div class="t">문항 수 제한</div><div class="d" id="limit-d">선택한 범위 전체를 출제합니다</div></div>
+      <button class="sw" id="sw-limit" aria-pressed="false"></button>
+    </div>
+  </div>
+
+  <button class="btn" id="start">시험 시작</button>
+  <div id="last" class="kbd"></div>
+</section>
+
+<!-- ── 풀이 ───────────────────────────────── -->
+<section id="quiz" class="hide">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="meta"><span id="pos"></span><span id="stat"></span></div>
+  <div class="card">
+    <p class="q" id="stem"></p>
+    <div id="opts"></div>
+    <div id="note" class="note hide"></div>
+  </div>
+  <div class="nav">
+    <button class="btn ghost" id="prev" style="flex:0 0 34%">이전</button>
+    <button class="btn" id="next" style="flex:1">다음</button>
+  </div>
+  <div class="kbd">키보드 1–5 로 답 선택 · Enter 로 다음 문항</div>
+  <button class="btn ghost" id="quit" style="margin-top:22px">그만두고 채점하기</button>
+</section>
+
+<!-- ── 결과 ───────────────────────────────── -->
+<section id="result" class="hide">
+  <div class="card">
+    <div class="score">
+      <div class="big" id="r-score"></div>
+      <div class="line" id="r-line"></div>
+    </div>
+  </div>
+  <button class="btn" id="again-wrong">틀린 문제만 다시 풀기</button>
+  <button class="btn ghost" id="again-all">처음부터 다시</button>
+  <div class="card" style="margin-top:20px">
+    <p class="label">문항별 해설</p>
+    <div id="review"></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const DATA = [{"day":10,"questions":[{"n":1,"parts":["After a third sleepless night she ",null," to leave the company, and by Friday morning the letter was written and signed."],"opts":["hesitated","resolved","refused","persuaded","retired"],"correct":1,"note":"resolve = 결심하다(= decide, determine). resolve to V 형태로 쓰였고, by Friday the letter was written이 그 결심의 실행이다. 명사는 resolution(결심, 결의)."},{"n":2,"parts":["The argument over where the boundary ran was finally ",null," by a surveyor’s map drawn in 1890 and forgotten in a cupboard ever since."],"opts":["released","restricted","recited","resolved","ranked"],"correct":3,"note":"같은 단어의 다른 뜻 = 해결하다, 풀다. 경계 분쟁이 옛 지도 한 장으로 “해결되었다”는 뜻이며, 1번과 같은 단어를 다른 의미로 물은 문항이다. resolution도 “해결”이라는 뜻을 함께 갖는다."},{"n":3,"parts":["Jeans are perfectly fine in this office, but they are hardly ",null," at a funeral, whatever the family may say about not standing on ceremony."],"opts":["appropriate","identical","alternative","corporate","innocent"],"correct":0,"note":"appropriate = 적절한, 알맞은(= suitable, fit, proper). fine in this office와 hardly ~ at a funeral이 “상황에 맞느냐”를 묻고 있다. corporate(회사의), identical(동일한)과 혼동하지 말 것."},{"n":4,"parts":["Just when we thought the interview was going smoothly, he ",null," us ",null," by asking about the missing year on the application form."],"opts":["gave – a curve","threw – a ray","made – a curve","took – a curve","threw – a curve"],"correct":4,"note":"throw a curve = 속이다, (곤란한 질문으로) 당황하게 하다. 야구의 커브볼에서 나온 표현으로 curve 자체에 “속임수”라는 뜻이 있다. Just when we thought ~ 라는 반전 신호가 단서다."},{"n":5,"parts":["She gave a small cry of ",null," when the wind slammed the door shut behind her in the empty corridor."],"opts":["frighten","frightened","fright","frightening","frightfully"],"correct":2,"note":"fright = 공포, 놀람(명사). a cry of 뒤라서 명사가 와야 한다. frighten은 동사 “겁먹게 하다”, frightened는 “겁먹은”, frightening은 “무서운”. 품사 자리 판단이 전부인 문항이다."},{"n":6,"parts":["No captain worth the name would ",null," his ship in weather like that merely to save a single day of sailing."],"opts":["adventure","restrict","rub","recite","retire"],"correct":0,"note":"adventure는 명사 “모험”이 익숙하지만 동사로 “위험에 빠뜨리다, 감행하다”로도 쓴다. his ship을 목적어로 받고 in weather like that이 위험을 말한다. 형용사는 adventurous(모험적인)."},{"n":7,"parts":["Her piano teacher has arranged a ",null," in the church hall next month, and each pupil is to play one short piece from memory."],"opts":["recite","symphony","entrance","recital","rank"],"correct":3,"note":"recite(암송하다)의 명사형 recital = 연주회, 독주회(그 외 암송). each pupil is to play one short piece가 연주회임을 확정한다. symphony는 교향곡이라 “각자 한 곡씩”과 어울리지 않는다."},{"n":8,"parts":["His ",null," in the photography competition was a single black-and-white picture of his grandmother’s hands."],"opts":["entrance","entry","enter","entered","entering"],"correct":1,"note":"enter(들어가다) 계열에서 entrance는 “입구, 입장”, entry는 “출품작, 응모작”이라는 뜻으로도 쓴다. in the competition과 was a single picture가 “출품한 작품”임을 보여 준다."},{"n":9,"parts":["The board finally voted to ",null," the report, and campaigners who had been asking for it since 2019 read the whole thing that night."],"opts":["restrict","resolve","rank","rub","release"],"correct":4,"note":"release = 놓아주다, 방출하다 + “발표하다, 공개하다”. the report를 목적어로 받고 campaigners ~ read the whole thing이 이어지므로 공개다. 명사로는 “석방, 발표”. cf. release A from B."},{"n":10,"parts":["Among the four kinds of ethical produce, organic goods ",null," highest in 2010 but only second highest five years later."],"opts":["estimated","distributed","ranked","offered","perceived"],"correct":2,"note":"rank는 명사 “등급, 지위” 외에 동사로 “(순위를) 차지하다, 등급을 매기다”. highest, second highest라는 순위 표현이 붙으므로 동사 rank다. 명사형 ranking은 “순위”."},{"n":11,"parts":["The dish was a ",null," of textures — crisp, soft and chewy in the same mouthful — and nobody at the table said a word for a minute."],"opts":["symphony","circumstance","curve","gear","ray"],"correct":0,"note":"symphony = 교향곡 + “(소리·색·맛의) 조화”. crisp, soft and chewy in the same mouthful이 여러 요소가 어우러진 상태를 말하므로 비유적 용법이다. 형용사는 symphonic."},{"n":12,"parts":["The captain ",null," against the referee’s decision, and after some hesitation the committee agreed to look at the video again."],"opts":["annoyed","estimated","refused","appealed","hesitated"],"correct":3,"note":"appeal = 호소하다, 관심을 끌다 + “항의하다, 상소하다”(appeal against ~). 심판 판정에 대해 이의를 제기한 것이고, the committee agreed to look at the video again이 그 결과다. appeal to는 “~에 호소하다”."},{"n":13,"parts":["The local ",null," closed the beach for three days after the spill and posted notices at every entrance."],"opts":["entries","authorities","organisms","circumstances","investments"],"correct":1,"note":"authority = 권위 + “당국”(이 뜻일 때는 보통 복수 authorities). The local ~ closed the beach라는 행정 조치의 주체이므로 당국이다. 동사 authorize는 “권한을 주다, 인가하다”."}]},{"day":11,"questions":[{"n":1,"parts":["The technology is still at an ",null," stage: it works beautifully in the laboratory and nowhere else at all."],"opts":["infancy","genuine","dense","infant","extinct"],"correct":3,"note":"infant는 명사 “유아”만이 아니라 형용사로 “유아의, 초기의, 미발달의”로 쓴다. an ~ stage(초기 단계)라는 명사 앞자리이고, works only in the laboratory가 아직 덜 자란 상태를 말한다. 명사 infancy는 “유년기, 초창기”."},{"n":2,"parts":["Keep the ",null," if you think you may want a refund, because the shop will not take the jacket back without it."],"opts":["reception","receipt","receiver","rescue","refund"],"correct":1,"note":"receive(받다)에서 나온 receipt = 영수증(그 외 수령). will not take the jacket back without it이 환불에 필요한 종이임을 알려 준다. reception은 “수령, 환영회”, receiver는 “수신기, 받는 사람”."},{"n":3,"parts":["Print ranked second of all media in advertising spending, ",null," it came last in the hours consumers actually spent with it."],"opts":["therefore","because","unless","despite","whereas"],"correct":4,"note":"whereas = ~인 반면에(대조). 광고비는 2위, 소비 시간은 꼴찌라는 상반된 두 사실을 잇는 자리다. therefore(그러므로), because(때문에)는 인과라서 들어갈 수 없다."},{"n":4,"parts":["Ricky was so good at the game that he was ",null," like a hero by every other child in the yard for the rest of that summer."],"opts":["treated","hired","isolated","rescued","committed"],"correct":0,"note":"treat = 여기다, 대우하다(그 외 처리하다, 치료하다, 한턱내다). treat A like B 형태로 “A를 B처럼 대하다”가 된다. 명사 treatment도 “대우, 처리, 치료”를 함께 갖는다."},{"n":5,"parts":["It is not that she is ",null," of the alternatives that city life offers; she has simply decided that not one of them suits her."],"opts":["ignorance","ignore","ignorant","innocent","sensible"],"correct":2,"note":"be ignorant of ~ = ~을 모르다(= unaware of). It is not that ~ ; she has simply decided 구조가 “몰라서가 아니라 알고도 안 고른 것”이라는 대비를 만든다. 동사는 ignore(무시하다), 명사는 ignorance(무지)."},{"n":6,"parts":["The plant was built to ",null," river water thoroughly enough that the villages downstream can drink it without boiling."],"opts":["pure","purify","purity","conserve","isolate"],"correct":1,"note":"pure(순수한)의 동사형 purify = 정화하다, 깨끗하게 하다. was built to 뒤라서 동사 원형이고, drink it without boiling이 정화의 결과다. 명사는 purity(순수)."},{"n":7,"parts":["The hunting was so ",null," in its effect that within a single century not one bird of that kind was left alive anywhere."],"opts":["extinct","extinction","dense","extinctive","genuine"],"correct":3,"note":"extinct는 형용사 “멸종된”(이미 사라진 상태), extinctive는 “소멸시키는, 소멸적인”(사라지게 만드는 성질)이다. 여기서는 사냥 자체의 성질을 말하므로 extinctive. 명사 extinction은 “멸종”."},{"n":8,"parts":["The government ",null," a nationwide ban on the pesticide within four months of the report reaching the minister’s desk."],"opts":["instituted","institution","institutional","isolated","committed"],"correct":0,"note":"institute는 명사 “연구소, 협회” 외에 동사 “설립하다, 제정하다, 실시하다”로 쓴다. a nationwide ban을 목적어로 받으므로 “제정·실시했다”는 뜻이다. institution은 “기관, 제도”."},{"n":9,"parts":["From the top of the ridge you look out over an ",null," of grassland that runs to the horizon without a fence or a road anywhere in it."],"opts":["expansion","expand","evolution","destination","expanse"],"correct":4,"note":"expand(확장하다)에서 나온 두 명사 중 expansion은 “확장·팽창”이라는 과정, expanse는 “넓게 트인 공간”이다. runs to the horizon이 눈앞에 펼쳐진 공간을 말하므로 expanse."},{"n":10,"parts":["A bronze ",null," of the founder stands in the market square, and the plaque beneath it lists every office and ",null," he ever held."],"opts":["status – statue","state – statue","statue – status","statue – state","statue – statement"],"correct":2,"note":"statue = 조각상 / status = 지위, 신분, 상태 / state = 상태·국가(동사로는 진술하다) / statement = 진술. 광장에 서 있는 것은 statue, every office and ~ he held에 어울리는 것은 지위를 뜻하는 status다."},{"n":11,"parts":["The doctor’s face told us it was ",null," news long before he sat down and opened his mouth to explain the results."],"opts":["gravity","grave","gravitate","genuine","broad"],"correct":1,"note":"grave는 명사 “무덤” 외에 형용사 “중대한, 심각한”으로 쓴다. The doctor’s face told us라는 분위기와 어울리는 것은 “심각한 소식”이다. 명사 gravity에도 “중력”과 “중대함” 두 뜻이 있다."},{"n":12,"parts":["Left to themselves at a party, people ",null," toward those who dress, speak and think much as they do."],"opts":["gravity","grave","compete","reproduce","gravitate"],"correct":4,"note":"gravitate = 중력에 끌리다 → 자연히 끌리다, 이끌리다(gravitate toward ~). 파티에서 비슷한 사람 쪽으로 “저절로 모인다”는 뜻이며, 뒤의 toward가 결정적 단서다."},{"n":13,"parts":["Before he sailed he ",null," the whole business ",null," his nephew’s care, and in eleven years he never once wrote to ask how it was doing."],"opts":["committed – with","commit – to","committing – to","committed – to","committed – for"],"correct":3,"note":"commit A to B = A를 B에게 맡기다, 위탁하다. commit은 “(죄를) 저지르다”와 “전념하다(commit oneself to)”로 먼저 외우지만, 여기서는 “맡기다”이다. 시제가 과거이므로 committed, 전치사는 to."},{"n":14,"parts":["David thinks she ought to ",null," the speech ",null," a little, since the language is far more direct than that particular audience will forgive."],"opts":["tone – up","turn – down","tone – down","tone – off","tone – out"],"correct":2,"note":"tone down = 어조를 누그러뜨리다, 톤을 낮추다. tone은 명사 “어조, 말투”이자 동사 “어떤 어조로 하다”로, 여기서는 down과 함께 쓰였다. the language is far more direct than ~ will forgive가 “부드럽게 하라”는 근거다."},{"n":15,"parts":["Some of these species are being killed faster than they can ",null,", which is why the counts fall a little further every year."],"opts":["reproduce","produce","conserve","evolve","compete"],"correct":0,"note":"reproduce = 재생하다, 복제하다 + “번식하다”. killed faster than they can ~ 와 the counts fall이 개체 수 이야기이므로 번식이다. produce는 “생산하다”라서 개체 수 회복을 뜻하지 못한다. cf. reproduce oneself."}]},{"day":12,"questions":[{"n":1,"parts":["The orchard gives a poor ",null," in a dry year: two thirds of the fruit never grows large enough to be worth picking."],"opts":["portion","trend","return","surface","rite"],"correct":2,"note":"return은 “돌아오다, 돌려주다, 반납”만이 아니라 명사로 “수익, 수확”을 뜻한다. a poor ~ in a dry year와 뒤의 “열매의 3분의 2가 쓸 만큼 자라지 못한다”가 수확량 이야기임을 알려 준다. cf. in return 답례로."},{"n":2,"parts":["Someone inside the department ",null," the minister’s diary ",null," a journalist, and by Tuesday the meeting was on every front page in the country."],"opts":["leaked out – to","leaked out – for","leaked – with","leaked out – as","leaked in – to"],"correct":0,"note":"leak out to ~ = ~에게 누설되다[누설하다]. leak은 “새다, 누설하다”이고 out과 to가 함께 붙는 형태를 통째로 외워야 한다. by Tuesday the meeting was on every front page가 누설의 결과다."},{"n":3,"parts":["The cook ",null," the stew into forty identical bowls before the doors of the hall were opened."],"opts":["descended","transferred","opposed","portioned","cancelled"],"correct":3,"note":"portion은 명사 “일부, 부분”이자 동사 “분할하다, 나누다”. into forty identical bowls가 나누는 행위를 그대로 보여 준다. portion A into B 형태로 기억하자."},{"n":4,"parts":["The white wedding dress marks a ",null," of passage in Western cultures, much as a uniform announces a particular social role."],"opts":["right","rite","trend","trap","faith"],"correct":1,"note":"rite of passage = 통과 의례. rite는 “(종교적) 의식, 의례”(= ritual)이고, 발음이 같은 right(권리)와 혼동해 “right of passage”라고 쓰는 실수가 아주 흔하다."},{"n":5,"parts":["He draws a sharp ",null," between what the law happens to permit and what ordinary decency requires of a person."],"opts":["distinct","distinguish","demonstration","departure","distinction"],"correct":4,"note":"distinguish(구별하다)의 명사형 distinction = 구별, 차이(그 외 탁월함). draw a distinction between A and B = A와 B를 구별하다. distinct는 형용사 “별개의, 뚜렷한”이라서 a sharp ~ 자리에 올 수 없다."},{"n":6,"parts":["Break the machine down into its ",null," parts and the design that looked so clever suddenly looks almost obvious."],"opts":["companion","current","component","universal","annual"],"correct":2,"note":"component는 명사 “구성 요소”이자 형용사 “구성하는”. its ~ parts(그것을 이루는 부품들)라는 명사 앞자리이고, Break ~ down into가 분해를 말한다."},{"n":7,"parts":["Thirty years of war have ",null," a country that once exported grain to half the region and imported almost nothing."],"opts":["impoverished","legalized","matured","demonstrated","transferred"],"correct":0,"note":"poor(가난한), poverty(빈곤)와 한 뿌리인 impoverish = 빈곤하게 만들다. once exported grain ~ 이라는 과거와의 대비가 “가난해졌다”는 뜻을 확정한다."},{"n":8,"parts":["She is a ",null," of the family that built the mill in 1804, and she still keeps the original ledgers in her attic."],"opts":["descent","descend","companion","descendant","component"],"correct":3,"note":"descend(내려오다)에서 나온 descendant = 자손, 후손. a ~ of the family 자리라 사람을 뜻하는 명사여야 한다. descent는 “하강, 혈통”, be descended from ~은 “~의 자손이다”."},{"n":9,"parts":["Portugal did not ",null," these drugs; it simply stopped sending people to prison for carrying small amounts of them."],"opts":["legality","legalize","legal","illegal","oppose"],"correct":1,"note":"legal(합법의)의 동사형 legalize = 합법화하다. did not ~ 뒤라서 동사 원형이고, it simply stopped sending people to prison이 “합법화까지는 아니다”라는 대비를 만든다."},{"n":10,"parts":["Nobody in the town disputed the ",null," of the sale — every signature was in order — but a great many people disputed its fairness."],"opts":["legal","legalize","democracy","faith","legality"],"correct":4,"note":"legal의 명사형 legality = 적법, 합법성. the ~ of the sale 자리라 명사여야 하고, every signature was in order가 적법성을, but ~ its fairness가 대비되는 쟁점을 보여 준다."},{"n":11,"parts":["Carbon dioxide ",null," warm air in the atmosphere, whereas fine particles such as sulfate reflect the sun’s heat straight back out."],"opts":["traps","leaks","spares","portions","descends"],"correct":0,"note":"trap은 명사 “덫, 함정”이자 동사 “가두다, 덫을 놓다”. warm air를 목적어로 받고 whereas 이하의 reflect ~ straight back out과 대비되므로 “가둔다”는 뜻이다."},{"n":12,"parts":["The experiment ",null," that infants can tell one language from another within a few days of being born."],"opts":["opposes","cancels","demonstrates","offends","transfers"],"correct":2,"note":"demonstrate = 논증하다, 입증하다, 보여 주다. that절을 목적어로 받아 실험이 사실을 “보여 준다”는 뜻이다. 명사 demonstration은 “논증, 시연, 시위”."},{"n":13,"parts":["The general ",null," the town when he could easily have burned it, and for that one decision he is still remembered there four centuries later."],"opts":["offended","trapped","opposed","spared","descended"],"correct":3,"note":"spare는 형용사 “여분의” 외에 동사로 “(목숨·처벌을) 면해 주다, 남겨 주다”. when he could easily have burned it이 “봐주었다”는 뜻을 확정한다. cf. spare parts 여분의 부품."},{"n":14,"parts":["These trees ",null," very slowly: a seedling planted this spring will bear nothing worth eating until your grandchildren are grown."],"opts":["demonstrate","mature","transfer","portion","leak"],"correct":1,"note":"mature는 형용사 “성숙한, 익은”이자 동사 “성숙해지다, 익다”. very slowly의 수식을 받는 자동사 자리이고, 열매를 맺기까지 오래 걸린다는 설명이 이어진다. 반대말은 immature, premature는 “조숙한, 시기상조의”."},{"n":15,"parts":["The country moved from ",null," to democracy in less than a decade, and then, in barely three years, moved most of the way back again."],"opts":["democracy","agriculture","poverty","departure","autocracy"],"correct":4,"note":"autocracy = 독재 정치(auto- 스스로 + -cracy 통치). democracy의 반대말이며, moved from ~ to democracy라는 구조상 빈칸에 democracy가 다시 올 수 없다."},{"n":16,"parts":["Writers of that period liked to ",null," the honest countryside ",null," the corrupt city, as though no one had ever been cheated at a village market."],"opts":["oppose – to","oppose – with","opposite – to","oppose – for","opposition – to"],"correct":0,"note":"oppose A to B = A를 B에 대비[대립]시키다. oppose는 “반대하다”로만 외우기 쉽지만, 두 대상을 맞세울 때는 to를 쓴다. as opposed to ~(~와는 대조적으로)도 같은 틀이다."},{"n":17,"parts":["He took ",null," at a remark that nobody else in the room had even noticed, and he did not speak again all evening."],"opts":["offend","offensive","departure","offense","invitation"],"correct":3,"note":"offend(기분을 상하게 하다)의 명사형 offense = 공격, 위반, 감정을 상하게 하는 것. take offense at ~ = ~에 기분이 상하다, 화를 내다. offensive는 형용사 “불쾌한, 공격적인”."}]},{"day":13,"questions":[{"n":1,"parts":["The proposed law, its opponents argued, would infringe on ",null," liberties that people in the country had taken for granted for well over a century."],"opts":["citizen","civilian","civil","royal","loyal"],"correct":2,"note":"civil = 시민의, 민간의(civil liberties 시민의 자유, civil war 내전). liberties를 앞에서 꾸미는 형용사 자리다. citizen은 “시민”(명사), civilian은 “민간인”(명사)이라 이 자리에 올 수 없다."},{"n":2,"parts":["The rumour that the factory was closing ",null," to be completely false, although it had emptied the staff car park for the better part of a week."],"opts":["proved out","came out","ruled out","found out","turned out"],"correct":4,"note":"turn out (to be) ~ = ~임이 판명되다, 드러나다(= prove). 소문이 “사실이 아닌 것으로 밝혀졌다”는 뜻이며, although 이하가 그 전까지의 소동을 보여 준다. find out은 사람이 주어여야 자연스럽다."},{"n":3,"parts":[null," among the advantages of speaking first is the power to decide how the whole story will afterwards be framed."],"opts":["Chief","Minor","Civil","Scarce","Evil"],"correct":0,"note":"chief는 명사 “우두머리” 외에 형용사 “주요한, 으뜸가는”(= main, major, primary). Chief among ~ is ...는 “~ 중 으뜸은 …이다”라는 도치 구문이다."},{"n":4,"parts":["She took her degree in history but ",null," Russian on the side, which is why she can still read Chekhov in the original."],"opts":["majored – in","minor – in","minored – on","minored – in","minority – in"],"correct":3,"note":"minor in ~ = ~을 부전공하다(↔ major in ~을 전공하다). 앞에서 took her degree in history라고 전공을 이미 밝혔으므로 러시아어는 부전공이어야 한다. minor에는 “사소한, 미성년자”라는 뜻도 있다."},{"n":5,"parts":["Adding a third language to the software would only ",null," a system that already defeats most of the people who have to use it every day."],"opts":["complicated","complicate","complication","organize","digest"],"correct":1,"note":"complicated는 형용사 “복잡한”, complicate는 동사 “복잡하게 하다”. would only 뒤라서 동사 원형이 필요하다. 명사는 complication(복잡, 합병증)."},{"n":6,"parts":["He never reads the full report; he waits for the two-page ",null," that lands on his desk every Friday morning and decides from that."],"opts":["digestion","digestive","digest","lecture","stream"],"correct":2,"note":"digest는 동사 “소화하다, 이해하다” 외에 명사 “요약(본)”. the two-page ~ 라는 관사·수식어 뒤 명사 자리이고, never reads the full report와 대비된다. digestion은 소화 작용, digestive는 형용사."},{"n":7,"parts":["The school is famous less for its teaching than for its ",null,": the children still stand up when a visitor walks into the room."],"opts":["duty","vigor","option","insight","discipline"],"correct":4,"note":"discipline = 훈련, 규율. the children still stand up when a visitor walks in이 규율의 사례다. 자기 자신에게 적용하면 self-discipline(자기 수양)."},{"n":8,"parts":["Research on mobility draws on several ",null," — geography, sociology, engineering — and belongs entirely to none of them."],"opts":["disciplines","lectures","laboratories","streams","utilities"],"correct":0,"note":"같은 단어의 다른 뜻 = 학과, 학문 분야. geography, sociology, engineering이라는 열거가 학문 분야임을 확정한다. 7번과 같은 단어를 다른 의미로 물은 문항이다."},{"n":9,"parts":["The committee may argue all afternoon, but the ",null," decision rests with the board and always has."],"opts":["ultimately","minor","civil","ultimate","generous"],"correct":3,"note":"ultimate = 궁극적인, 최후의(= final). the ~ decision이라는 명사 앞자리이므로 형용사여야 하고, 부사 ultimately(결국)는 들어갈 수 없다. 위원회와 이사회의 대비가 “최종 결정권”을 가리킨다."},{"n":10,"parts":["A ",null," friend does not tell you what you would like to hear; she tells you the truth and then stays anyway."],"opts":["royal","loyal","royalty","generous","evil"],"correct":1,"note":"loyal = 충성스러운, 성실한 / royal = 왕족의, 왕의. 철자 한 글자 차이로 뜻이 완전히 다르다. tells you the truth and then stays anyway가 충직함을 설명한다. royalty는 “왕족, 왕권, 인세”."},{"n":11,"parts":["Only the ",null," of the abbey are left standing: four walls, a doorway and a floor of nettles."],"opts":["ruin","ruined","ruins","streams","laundry"],"correct":2,"note":"ruin은 명사 “파멸, 파산”이자 동사 “망치다”이지만, 복수형 ruins는 “유적, 폐허”다. four walls, a doorway and a floor of nettles가 폐허의 모습이고 동사 are와도 호응한다."},{"n":12,"parts":["He had ",null," sat down with the paper when the telephone in the hall started ringing again."],"opts":["scarcely","scarce","afterward","ultimately","generously"],"correct":0,"note":"scarcely = 거의 ~ 않다(= hardly, rarely, seldom). had scarcely p.p. ~ when ...은 “~하자마자 …했다”라는 구문이다. scarce는 형용사 “부족한, 드문”이라서 동사 앞에 올 수 없다."},{"n":13,"parts":["The company would not ",null," the house against flooding, and no amount of paperwork could ",null," that the river would stay inside its banks."],"opts":["ensure – insure","insure – insurance","ensure – ensure","insure – ensure","insurance – ensure"],"correct":3,"note":"insure = 보험을 계약하다, 보험에 들다(보험 회사가 인수하다) / ensure = 확실히 하다, 보장하다. 앞은 보험 회사가 주어이므로 insure, 뒤는 “강이 넘치지 않는다고 보장하다”이므로 ensure. 명사는 insurance."},{"n":14,"parts":["For a metaphor of that kind to catch on, it has to capture the ",null," of a great many people at more or less the same moment."],"opts":["faith","duty","vigor","option","fancy"],"correct":4,"note":"fancy = 공상, 기호(마음). capture the fancy of ~ = ~의 마음을 사로잡다. 형용사로는 “화려한”, 동사로는 “공상하다, 마음에 들어 하다”로도 쓴다."},{"n":15,"parts":["Engineers in that field judge an idea by its ",null," — by what can actually be built with it — rather than by how elegant it looks on paper."],"opts":["ultimate","utility","mindset","discipline","surgery"],"correct":1,"note":"utility = 유용성, 실용성. by what can actually be built with it이 유용성을 그대로 풀어 쓴 표현이고, how elegant it looks와 대비된다. cf. of no utility 쓸모없는."},{"n":16,"parts":["The rent looks cheap, but once you add the ",null," — water, gas and electricity — the flat costs very much what every other flat on the street costs."],"opts":["laundries","laboratories","disciplines","utilities","regulations"],"correct":3,"note":"같은 단어의 다른 뜻 = (수도·가스·전기 등의) 공익사업, 공과금. water, gas and electricity라는 열거가 결정적 단서다. 15번과 같은 단어를 다른 의미로 물은 문항이다."}]},{"day":14,"questions":[{"n":1,"parts":["In a good season a single tree of this variety gives a ",null," of seven pounds of fruit, and in a bad one barely enough for a pie."],"opts":["decline","yield","measure","necessity","prey"],"correct":1,"note":"yield는 동사 “생산하다, 양보하다, 굴복하다” 외에 명사 “수확(량), 산출량”. a ~ of seven pounds of fruit라는 수량 표현과 in a bad one barely enough for a pie라는 대비가 수확량 이야기임을 확정한다."},{"n":2,"parts":["She ",null," the invitation politely, saying that she had promised that particular evening to her sister months ago."],"opts":["defeated","confirmed","imitated","declined","blessed"],"correct":3,"note":"decline은 명사 “감소, 쇠퇴”, 동사 “감소하다” 외에 “(정중히) 거절하다”로 쓴다. the invitation을 목적어로 받고 politely, saying that ~ 이 정중한 거절의 이유다. refuse보다 부드러운 말이다."},{"n":3,"parts":["Only three of the two hundred ",null," had ever run a laboratory of their own, and two of those withdrew before the interviews."],"opts":["applicants","applications","applying","appliances","applied"],"correct":0,"note":"apply(지원하다)에서 나온 applicant = 지원자(사람). two hundred 뒤라서 셀 수 있는 복수 명사이고, had ever run a laboratory와 withdrew before the interviews가 사람임을 확인해 준다. application은 “지원(서), 적용”."},{"n":4,"parts":["He put the letter ",null," meaning to answer it in the morning, and did not look at it again for eleven years."],"opts":["prior","abstract","literally","afterward","aside"],"correct":4,"note":"aside = 한쪽으로, 제쳐 두고. put ~ aside = ~을 한쪽에 치워 두다. did not look at it again for eleven years가 “치워 두었다”는 뜻을 확정한다. cf. aside from ~ = ~을 제외하고."},{"n":5,"parts":[null," cheap printing, ideas travelled by word of mouth — and, as it turns out, they travelled surprisingly well."],"opts":["Aside from","Owing to","Prior to","According to","Rather than"],"correct":2,"note":"prior to ~ = ~ 이전에, ~에 앞서(prior는 형용사 “이전의, 우선하는”). 값싼 인쇄술이 나오기 “전에는” 입소문으로 퍼졌다는 시간 관계다. Owing to는 “~ 때문에”라서 인과가 되어 문맥이 어긋난다."},{"n":6,"parts":["A ",null," teacher is not one who notices nothing; she notices everything and then decides what is worth making a fuss about."],"opts":["tolerate","tolerant","tolerance","intellectual","alien"],"correct":1,"note":"tolerate(참다, 용인하다)의 형용사형 tolerant = 관대한. A ~ teacher라는 명사 앞자리이므로 형용사여야 하고, notices everything and then decides가 관대함의 내용이다. 명사는 tolerance(관용, 인내)."},{"n":7,"parts":["Give me one ",null," example — a name, a date, a number — instead of another half hour of theory."],"opts":["abstract","alien","prior","concrete","contemporary"],"correct":3,"note":"concrete = 구체적인(↔ abstract 추상적인). a name, a date, a number라는 예시가 구체성을 그대로 보여 주고, instead of another half hour of theory와 대비된다."},{"n":8,"parts":["The editor ",null," the dates in the third paragraph but left the argument itself exactly as the author had written it."],"opts":["corrected","confirmed","imitated","defeated","illustrated"],"correct":0,"note":"correct는 형용사 “올바른, 정확한” 외에 동사 “바로잡다, 정정하다”. the dates를 목적어로 받고 but left the argument ~ as the author had written it과 대비되어 “날짜만 고쳤다”는 뜻이 된다."},{"n":9,"parts":["He ",null," cells taken from two separate species and then waited a fortnight to see what would grow."],"opts":["grabbed","proposed","executed","installed","fused"],"correct":4,"note":"fuse는 명사 “퓨즈, 도화선”이자 동사 “융합하다, 결합시키다”. cells from two separate species를 목적어로 받으므로 세포를 하나로 합쳤다는 뜻이다."},{"n":10,"parts":["Her ",null," curiosity was the thing her colleagues remembered: she read outside her own field every single day of her life."],"opts":["intellect","intelligence","intellectual","intellectually","alien"],"correct":2,"note":"intellect(지성)의 형용사형 intellectual = 지적인, 지성의. curiosity를 앞에서 꾸미는 자리이므로 형용사다. intelligence는 “지능”, intellectually는 부사라서 명사 앞에 올 수 없다."},{"n":11,"parts":["The smell coming out of the bakery ",null," him inside, although he had eaten a large lunch barely twenty minutes earlier."],"opts":["tolerated","prohibited","declined","tempted","defeated"],"correct":3,"note":"tempt = 유혹하다, 관심을 끌다(= attract). 배가 부른데도 안으로 이끌렸다는 흐름이고, although 이하가 그 유혹의 힘을 보여 준다. 명사는 temptation."},{"n":12,"parts":["Jeans at a funeral strike most people as ",null,", however comfortable the person wearing them may happen to feel."],"opts":["appropriate","inappropriate","abstract","contemporary","alien"],"correct":1,"note":"appropriate(적절한)에 부정 접두사 in-이 붙은 inappropriate = 부적절한. strike A as B = A에게 B라는 인상을 주다 구문이며, however comfortable ~ 이라는 양보가 “그래도 부적절하다”로 이어진다."},{"n":13,"parts":["They achieved every one of their aims without ever ",null," violence, which is precisely why the movement is still studied today."],"opts":["referring to","objecting to","attending to","looking to","resorting to"],"correct":4,"note":"resort to ~ = ~에 의지하다, ~에 호소하다(주로 좋지 않은 수단). without ever ~ 뒤라서 동명사이고, violence가 그 수단이다. resort는 명사로 “휴양지, 의지”."},{"n":14,"parts":["The storm ",null," two fishing boats on the rocks below the lighthouse, and the wreckage was still visible a year later."],"opts":["wrecked","grabbed","fused","blessed","dined"],"correct":0,"note":"wreck은 명사 “난파선, 사고”이자 동사 “난파시키다, 망가뜨리다”. two fishing boats를 목적어로 받고 the wreckage was still visible이 결과를 확인해 준다."},{"n":15,"parts":["Three photographers spent the better part of a decade ",null," the life of the valley before the dam was built and the water came up."],"opts":["imitating","prohibiting","documenting","tempting","installing"],"correct":2,"note":"document는 명사 “문서, 서류” 외에 동사 “기록하다”(발음의 강세가 뒤로 이동). spent a decade ~ing 구조이고, 댐이 생기기 전 계곡의 삶을 사진으로 “기록했다”는 뜻이다. documentary는 “기록의, 다큐멘터리”."},{"n":16,"parts":["The customs of the court seemed entirely ",null," to a boy who had grown up on a farm and had never eaten a meal with more than one fork."],"opts":["contemporary","appropriate","intellectual","tolerant","alien"],"correct":4,"note":"alien = 외국인·외계인(명사) + “외국의, 이질적인”(형용사). seemed entirely ~ to ~ 구조로 “~에게 완전히 낯설게 느껴졌다”는 뜻이며, 농장에서 자란 소년과 궁정의 관습이 대비된다."}]}];
+
+const MARKS = ['①','②','③','④','⑤'];
+const $ = (s) => document.querySelector(s);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+let picked = store.get('wm.days', DATA.map(d => d.day));
+let opt = store.get('wm.opt', { instant:true, shuffleQ:false, shuffleO:false, limit:false });
+let quiz = [], idx = 0, answers = [], startedAt = 0;
+
+/* ── 시작 화면 ── */
+function paintDays(){
+  $('#days').innerHTML = DATA.map(d =>
+    `<button class="day ${picked.includes(d.day)?'on':''}" data-day="${d.day}">DAY ${d.day}<small>${d.questions.length}문항</small></button>`
+  ).join('');
+  const n = total();
+  $('#start').disabled = n === 0;
+  $('#start').textContent = n ? `시험 시작 · ${opt.limit ? Math.min(20, n) : n}문항` : '범위를 선택하세요';
+  $('#limit-d').textContent = opt.limit ? '무작위 20문항만 출제합니다' : '선택한 범위 전체를 출제합니다';
+}
+function total(){ return DATA.filter(d => picked.includes(d.day)).reduce((s,d)=>s+d.questions.length,0); }
+
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if(!b) return;
+  const d = +b.dataset.day;
+  picked = picked.includes(d) ? picked.filter(x=>x!==d) : [...picked, d];
+  store.set('wm.days', picked); paintDays();
+});
+
+['instant','shuffleQ','shuffleO','limit'].forEach(k => {
+  const el = document.getElementById('sw-' + k);
+  const sync = () => { el.classList.toggle('on', !!opt[k]); el.setAttribute('aria-pressed', !!opt[k]); };
+  sync();
+  el.addEventListener('click', () => { opt[k] = !opt[k]; store.set('wm.opt', opt); sync(); paintDays(); });
+});
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function build(){
+  let list = [];
+  DATA.filter(d => picked.includes(d.day)).forEach(d => {
+    d.questions.forEach(q => list.push({ ...q, day: d.day }));
+  });
+  if (opt.shuffleQ) shuffle(list);
+  if (opt.limit) list = list.slice(0, 20);
+  return list.map(q => {
+    let order = q.opts.map((_, i) => i);
+    if (opt.shuffleO) shuffle(order);
+    return { ...q, order, correctPos: order.indexOf(q.correct) };
+  });
+}
+
+$('#start').addEventListener('click', () => {
+  quiz = build(); if(!quiz.length) return;
+  answers = new Array(quiz.length).fill(null);
+  idx = 0; startedAt = Date.now();
+  $('#home').classList.add('hide'); $('#result').classList.add('hide'); $('#quiz').classList.remove('hide');
+  render(); window.scrollTo(0,0);
+});
+
+/* ── 풀이 화면 ── */
+function render(){
+  const q = quiz[idx], a = answers[idx];
+  $('#prog').style.width = ((idx) / quiz.length * 100) + '%';
+  $('#pos').textContent = `${idx+1} / ${quiz.length}`;
+  const done = answers.filter(x => x !== null).length;
+  $('#stat').textContent = `DAY ${q.day} · ${q.n}번 · 푼 문항 ${done}`;
+
+  let html = '';
+  q.parts.forEach(p => { html += (p === null) ? '<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>' : esc(p); });
+  $('#stem').innerHTML = html;
+
+  const reveal = opt.instant && a !== null;
+  $('#opts').innerHTML = q.order.map((oi, pos) => {
+    let cls = '';
+    if (reveal){
+      if (pos === q.correctPos) cls = 'right';
+      else if (pos === a) cls = 'wrong';
+      else cls = 'dim';
+    } else if (pos === a) cls = 'sel';
+    return `<button class="opt ${cls}" data-pos="${pos}" ${reveal?'disabled':''}>
+        <span class="n">${MARKS[pos]}</span><span>${esc(q.opts[oi])}</span></button>`;
+  }).join('');
+
+  const note = $('#note');
+  if (reveal){
+    note.classList.remove('hide');
+    note.innerHTML = `<b>${MARKS[q.correctPos]} ${esc(q.opts[q.correct])}</b> — ${esc(q.note)}`;
+  } else note.classList.add('hide');
+
+  $('#prev').disabled = idx === 0;
+  $('#next').textContent = idx === quiz.length - 1 ? '채점하기' : '다음';
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+$('#opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if(!b || b.disabled) return;
+  answers[idx] = +b.dataset.pos;
+  render();
+  if (!opt.instant) setTimeout(() => { if (idx < quiz.length - 1){ idx++; render(); window.scrollTo(0,0); } }, 160);
+});
+$('#prev').addEventListener('click', () => { if(idx>0){ idx--; render(); window.scrollTo(0,0);} });
+$('#next').addEventListener('click', () => {
+  if (idx === quiz.length - 1) finish();
+  else { idx++; render(); window.scrollTo(0,0); }
+});
+$('#quit').addEventListener('click', () => { if(confirm('지금까지 푼 것만 채점할까요?')) finish(); });
+
+document.addEventListener('keydown', e => {
+  if ($('#quiz').classList.contains('hide')) return;
+  if (e.key >= '1' && e.key <= '5'){
+    const b = $('#opts').querySelector(`.opt[data-pos="${+e.key - 1}"]`);
+    if (b && !b.disabled) b.click();
+  }
+  if (e.key === 'Enter') $('#next').click();
+  if (e.key === 'ArrowLeft') $('#prev').click();
+  if (e.key === 'ArrowRight' && idx < quiz.length - 1) $('#next').click();
+});
+
+/* ── 결과 화면 ── */
+function finish(){
+  const sec = Math.round((Date.now() - startedAt) / 1000);
+  const right = quiz.reduce((s,q,i) => s + (answers[i] === q.correctPos ? 1 : 0), 0);
+  const pct = Math.round(right / quiz.length * 100);
+  $('#quiz').classList.add('hide'); $('#result').classList.remove('hide');
+  $('#r-score').innerHTML = `${right}<span> / ${quiz.length}</span>`;
+  const m = Math.floor(sec/60), s2 = sec % 60;
+  $('#r-line').textContent = `정답률 ${pct}% · 소요 시간 ${m}분 ${s2}초`;
+  store.set('wm.last', { right, n: quiz.length, at: Date.now() });
+
+  $('#review').innerHTML = quiz.map((q,i) => {
+    const a = answers[i], ok = a === q.correctPos;
+    let stem = '';
+    q.parts.forEach(p => { stem += (p === null) ? ' <b style="color:var(--accent)">____</b> ' : esc(p); });
+    const mine = a === null ? '무응답' : `${MARKS[a]} ${esc(q.opts[q.order[a]])}`;
+    return `<div class="rev">
+      <div class="h"><span class="tag ${ok?'o':'x'}">${ok?'정답':'오답'}</span>
+        <span>DAY ${q.day} · ${q.n}번</span></div>
+      <div class="s">${stem}</div>
+      <div class="a">${ok ? '' : `<s>${esc(mine)}</s> &rarr; `}<em>${MARKS[q.correctPos]} ${esc(q.opts[q.correct])}</em></div>
+      <div class="n2">${esc(q.note)}</div>
+    </div>`;
+  }).join('');
+
+  const wrong = quiz.filter((q,i) => answers[i] !== q.correctPos);
+  $('#again-wrong').classList.toggle('hide', wrong.length === 0);
+  $('#again-wrong').textContent = `틀린 문제만 다시 풀기 · ${wrong.length}문항`;
+  window.scrollTo(0,0);
+}
+$('#again-wrong').addEventListener('click', () => {
+  const wrong = quiz.filter((q,i) => answers[i] !== q.correctPos);
+  if(!wrong.length) return;
+  quiz = wrong.map(q => { let order = q.opts.map((_,i)=>i); if(opt.shuffleO) shuffle(order);
+    return { ...q, order, correctPos: order.indexOf(q.correct) }; });
+  answers = new Array(quiz.length).fill(null); idx = 0; startedAt = Date.now();
+  $('#result').classList.add('hide'); $('#quiz').classList.remove('hide'); render(); window.scrollTo(0,0);
+});
+$('#again-all').addEventListener('click', () => {
+  $('#result').classList.add('hide'); $('#home').classList.remove('hide'); paintDays(); window.scrollTo(0,0);
+});
+
+/* ── 초기화 ── */
+paintDays();
+const last = store.get('wm.last', null);
+if (last) $('#last').textContent = `지난 기록 ${last.right} / ${last.n}`;
+</script>
+</body>
+</html>
